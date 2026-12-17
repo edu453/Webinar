@@ -22,7 +22,7 @@ function card(w, featured){
     ${w.speaker ? `<p class="meta">With <strong>${esc(w.speaker)}</strong></p>` : ""}
     ${w.description ? `<p class="desc">${esc(w.description)}</p>` : ""}
     ${featured && !live ? `<div class="count" aria-label="Time until start"><div><b data-u="d">0</b><span>days</span></div><div><b data-u="h">0</b><span>hrs</span></div><div><b data-u="m">0</b><span>min</span></div><div><b data-u="s">0</b><span>sec</span></div></div>` : ""}
-    ${reg ? `<a class="btn${featured?"":" ghost"}" href="${esc(reg)}" target="_blank" rel="noopener">${live ? "Join / Register now" : "Register free"}</a>` : ""}
+    ${reg ? `<a class="btn${featured?"":" ghost"}" href="${esc(reg)}" target="_blank" rel="noopener">${live ? "Join / Register now" : (w.price ? `Register · ${esc(w.price)}` : "Register free")}</a>` : ""}
   </article>`;
 }
 

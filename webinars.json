@@ -1,16 +1,17 @@
 {
-  "_how_to_edit": "Add a new block for each webinar. Past webinars hide themselves automatically after they end. Date format: 2027-01-10T18:00:00+05:30 (IST).",
+  "_how_to_edit": "Add a new block for each webinar. Past webinars hide themselves automatically after they end. Date format: 2027-01-10T18:00:00+05:30 (IST). Leave price empty for free webinars.",
   "organisation": "Explore YourSpace Academy",
-  "tagline": "Free live webinars on space and aerospace",
+  "tagline": "Live webinars on space and aerospace",
   "contact_link": "",
   "webinars": [
     {
-      "title": "Sample: Life on the International Space Station",
-      "start": "2027-01-10T18:00:00+05:30",
+      "title": "Why Analog Missions Matter: Earth as the Testbed for the Moon and Mars",
+      "start": "2026-12-21T18:00:00+05:30",
       "duration_minutes": 60,
-      "speaker": "Speaker name, Role",
-      "description": "Replace this sample with your next webinar. One or two sentences on what attendees will learn.",
-      "register_link": "https://forms.gle/your-registration-form",
+      "speaker": "A. S. Shambhavi, Analog Astronaut",
+      "description": "Discover how Earth-based analog missions prepare humanity for the Moon and Mars: simulated space habitats, isolation, teamwork and survival. Live on Google Meet with Q&A and an e-certificate.",
+      "price": "₹299",
+      "register_link": "https://pages.razorpay.com/pl_U3zswZfnEOYaTB/view",
       "image": ""
     }
   ]
