@@ -2,53 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EYSA Webinars</title>
 <meta name="description" content="Register for the next free Explore YourSpace Academy webinar.">
-<style>
-  :root{--bg:#1a0657;--bg2:#0d0330;--card:rgba(255,255,255,.07);--line:rgba(201,184,255,.22);
-    --ink:#ffffff;--muted:#b3a8d9;--accent:#7b3cff;--accent2:#ffd166;--pink:#ff6b8b}
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
-    background:radial-gradient(1200px 600px at 80% -10%,#4a0cc0 0%,transparent 60%),
-               radial-gradient(900px 500px at -10% 110%,#3a0a8a 0%,transparent 55%),
-               linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
-    background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),
-    radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 85% 65%,#fff,transparent),
-    radial-gradient(1px 1px at 10% 70%,#c9b8ff,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff,transparent);
-    background-size:300px 300px}
-  main{position:relative;max-width:640px;margin:0 auto;padding:32px 20px 48px}
-  header{text-align:center;margin-bottom:28px}
-  .brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-  h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:0}
-  .tag{color:var(--muted);margin:8px 0 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .card.featured{border-color:rgba(255,209,102,.55);box-shadow:0 10px 40px rgba(123,60,255,.35)}
-  .card img{width:100%;border-radius:12px;display:block;margin-bottom:16px}
-  .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:999px;
-    background:rgba(255,209,102,.15);color:var(--accent2);margin-bottom:10px}
-  .pill.live{background:rgba(255,107,139,.18);color:var(--pink)}
-  h2{font-size:22px;line-height:1.25;margin:0 0 10px}
-  .featured h2{font-size:26px}
-  .meta{color:var(--muted);font-size:15px;margin:0 0 4px}
-  .meta strong{color:var(--ink);font-weight:600}
-  .desc{margin:12px 0 0;line-height:1.5}
-  .count{display:flex;gap:10px;margin:16px 0 4px}
-  .count div{flex:1;text-align:center;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 0}
-  .count b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-  .count span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;margin-top:18px;
-    padding:15px 18px;border-radius:12px;background:var(--accent);color:#fff;transition:transform .1s,filter .15s}
-  .btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.98)}
-  .btn.ghost{background:transparent;border:1px solid var(--line);font-size:15px;padding:11px}
-  .sub{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:28px 0 12px}
-  .empty{text-align:center}
-  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
-  footer a{color:var(--muted)}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
@@ -60,61 +19,6 @@
   <div id="list"><p class="card empty">Loading…</p></div>
   <footer id="foot"></footer>
 </main>
-<script>
-const TZ = "Asia/Kolkata";
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
-const fmtDate = d => d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:TZ});
-const fmtTime = d => d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone:TZ}) + " IST";
-const localNote = d => {
-  const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if (!mine || mine === TZ || mine === "Asia/Calcutta") return "";
-  return ` <span style="opacity:.8">(${d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit",timeZoneName:"short"})} your time)</span>`;
-};
-
-function card(w, featured){
-  const start = new Date(w.start), end = new Date(start.getTime() + (w.duration_minutes||60)*60000);
-  const live = Date.now() >= start && Date.now() < end;
-  const reg = safeUrl(w.register_link), img = safeUrl(w.image);
-  return `<article class="card${featured?" featured":""}" data-start="${start.getTime()}">
-    ${img ? `<img src="${esc(img)}" alt="">` : ""}
-    <span class="pill${live?" live":""}">${live ? "LIVE NOW" : featured ? "NEXT WEBINAR" : "COMING UP"}</span>
-    <h2>${esc(w.title)}</h2>
-    <p class="meta"><strong>${fmtDate(start)}</strong></p>
-    <p class="meta">${fmtTime(start)}${localNote(start)} · ${w.duration_minutes||60} min</p>
-    ${w.speaker ? `<p class="meta">With <strong>${esc(w.speaker)}</strong></p>` : ""}
-    ${w.description ? `<p class="desc">${esc(w.description)}</p>` : ""}
-    ${featured && !live ? `<div class="count" aria-label="Time until start"><div><b data-u="d">0</b><span>days</span></div><div><b data-u="h">0</b><span>hrs</span></div><div><b data-u="m">0</b><span>min</span></div><div><b data-u="s">0</b><span>sec</span></div></div>` : ""}
-    ${reg ? `<a class="btn${featured?"":" ghost"}" href="${esc(reg)}" target="_blank" rel="noopener">${live ? "Join / Register now" : "Register free"}</a>` : ""}
-  </article>`;
-}
-
-function tick(){
-  const el = document.querySelector(".featured[data-start]"); if(!el) return;
-  let ms = Math.max(0, +el.dataset.start - Date.now());
-  const parts = {d:Math.floor(ms/864e5), h:Math.floor(ms/36e5)%24, m:Math.floor(ms/6e4)%60, s:Math.floor(ms/1e3)%60};
-  for (const k in parts){ const b = el.querySelector(`[data-u="${k}"]`); if(b) b.textContent = parts[k]; }
-}
-
-fetch("webinars.json?v=" + Date.now(), {cache:"no-store"})
-  .then(r => r.json())
-  .then(data => {
-    if (data.organisation) document.getElementById("org").textContent = data.organisation;
-    document.getElementById("tagline").textContent = data.tagline || "";
-    const now = Date.now();
-    const upcoming = (data.webinars||[])
-      .filter(w => w.start && new Date(w.start).getTime() + (w.duration_minutes||60)*60000 > now)
-      .sort((a,b) => new Date(a.start) - new Date(b.start));
-    const list = document.getElementById("list");
-    if (!upcoming.length){
-      list.innerHTML = `<div class="card empty"><h2>New webinars coming soon</h2><p class="desc">Check back here, this page always shows the next one.</p>${safeUrl(data.contact_link)?`<a class="btn" href="${esc(data.contact_link)}" target="_blank" rel="noopener">Stay updated</a>`:""}</div>`;
-    } else {
-      list.innerHTML = card(upcoming[0], true) + (upcoming.length > 1 ? `<p class="sub">Also coming up</p>` + upcoming.slice(1).map(w => card(w,false)).join("") : "");
-      tick(); setInterval(tick, 1000);
-    }
-    document.getElementById("foot").innerHTML = `© ${new Date().getFullYear()} ${esc(data.organisation||"Explore YourSpace Academy")}`;
-  })
-  .catch(() => { document.getElementById("list").innerHTML = `<p class="card empty">Could not load webinars. Please refresh.</p>`; });
-</script>
+<script src="app.js"></script>
 </body>
 </html>
