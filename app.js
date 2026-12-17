@@ -2,7 +2,7 @@ const TZ = "Asia/Kolkata";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
 const fmtDate = d => d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:TZ});
-const fmtTime = d => d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone:TZ}) + " IST";
+const fmtTime = d => d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone:TZ}).toUpperCase() + " IST";
 const localNote = d => {
   const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
   if (!mine || mine === TZ || mine === "Asia/Calcutta") return "";
@@ -18,7 +18,8 @@ function card(w, featured){
     <span class="pill${live?" live":""}">${live ? "LIVE NOW" : featured ? "NEXT WEBINAR" : "COMING UP"}</span>
     <h2>${esc(w.title)}</h2>
     <p class="meta"><strong>${fmtDate(start)}</strong></p>
-    <p class="meta">${fmtTime(start)}${localNote(start)} · ${w.duration_minutes||60} min</p>
+    <p class="meta">${fmtTime(start)}</p>
+    <p class="meta">Duration: ${w.duration_minutes||60} min</p>
     ${w.speaker ? `<p class="meta">With <strong>${esc(w.speaker)}</strong></p>` : ""}
     ${w.description ? `<p class="desc">${esc(w.description)}</p>` : ""}
     ${featured && !live ? `<div class="count" aria-label="Time until start"><div><b data-u="d">0</b><span>days</span></div><div><b data-u="h">0</b><span>hrs</span></div><div><b data-u="m">0</b><span>min</span></div><div><b data-u="s">0</b><span>sec</span></div></div>` : ""}

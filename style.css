@@ -19,8 +19,8 @@
   .pill.live{background:rgba(255,107,139,.18);color:var(--pink)}
   h2{font-size:22px;line-height:1.25;margin:0 0 10px}
   .featured h2{font-size:26px}
-  .meta{color:var(--muted);font-size:16px;font-weight:500;margin:0 0 4px}
-  .meta strong{color:var(--ink);font-weight:600}
+  .meta{color:#6bffa5;text-shadow:0 1px 2px #000,0 0 6px rgba(74,255,140,.85),0 0 14px rgba(74,255,140,.55),0 0 26px rgba(74,255,140,.3);font-size:16px;font-weight:500;margin:0 0 4px}
+  .meta strong{color:#6bffa5;font-weight:600}
   .desc{margin:12px 0 0;line-height:1.5}
   .count{display:flex;gap:10px;margin:16px 0 4px}
   .count div{flex:1;text-align:center;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 0}
